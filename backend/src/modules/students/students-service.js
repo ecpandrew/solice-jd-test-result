@@ -45,8 +45,9 @@ const addNewStudent = async (payload) => {
             return { message: ADD_STUDENT_AND_BUT_EMAIL_SEND_FAIL }
         }
     } catch (error) {
-        throw new ApiError(500, "Unable to add student");
-    }
+        console.error("addNewStudent error:", error); // <— ver o erro real
+        throw error instanceof ApiError ? error : new ApiError(500, error.message || "Unable to add student");
+}
 }
 
 const updateStudent = async (payload) => {

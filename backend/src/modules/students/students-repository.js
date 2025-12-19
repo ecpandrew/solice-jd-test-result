@@ -44,11 +44,12 @@ const findAllStudents = async (payload) => {
 }
 
 const addOrUpdateStudent = async (payload) => {
-    const query = "SELECT * FROM student_add_update($1)";
-    const queryParams = [payload];
-    const { rows } = await processDBRequest({ query, queryParams });
-    return rows[0];
-}
+  const query = "SELECT * FROM student_add_update($1)";
+  const queryParams = [JSON.stringify(payload)];
+  const { rows } = await processDBRequest({ query, queryParams });
+  console.log(rows)
+  return rows[0];
+};
 
 const findStudentDetail = async (id) => {
     const query = `

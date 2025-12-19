@@ -110,6 +110,12 @@ export const UserAccountBasic = ({ data }: { data: UserAccountBasicDataProps }) 
       icon: <LockReset />,
       text: 'Reset Password'
     }
+    ,
+    {
+      action: 'DOWNLOAD_REPORT',
+      icon: <LockReset />,
+      text: 'Report'
+    }
   ];
   const table = useMaterialReactTable({
     data: isError ? [] : users || [],
